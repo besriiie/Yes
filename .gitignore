@@ -1,0 +1,15 @@
+# Fichiers temporaires de compilation LaTeX
+*.aux
+*.log
+*.toc
+*.synctex.gz
+*.out
+*.fls
+*.fdb_latexmk
+*.ilg
+*.ind
+*.blg
+*.bbl
+
+# Le PDF généré (optionnel, mais conseillé pour éviter les conflits Mac/PC)
+*.pdf

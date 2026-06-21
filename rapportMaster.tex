@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{parskip} %pour éviter les indentations et avoir des espaces entre paragraphes
+\usepackage[style=numeric, sorting=none, backend=biber]{biblatex}
+% --- Style de la bibliographie ---
+\usepackage[style=numeric, backend=biber]{biblatex} % Choisissez 'numeric', 'authoryear', etc.
+\addbibresource{references.bib} % Remplacez par le nom de votre fichier .bib
+
+\geometry{margin=2.5cm}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel} % Pour avoir "Références" au lieu de "References"
+
+% -----------------------------------------------
+\begin{document}
+
+% PAGE DE COUVERTURE
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large Université Paris-Saclay\\Faculté des Sciences d'Orsay\\[0.5cm]}
+{\large Master 1 Physique et Applications\\[2cm]}
+{\LARGE \textbf{Rapport de stage}\\[0.5cm]}
+{\large\textit{Filamentation laser et guidage de décharges électriques}\\[2cm]}
+\includegraphics[width=0.3\textwidth]{logo_loa.jpg}\\[3cm] % [XXX logo LOA]
+\vfill
+\begin{tabular}{ll}
+\textbf{Stagiaire :} & Noé Brafman \\
+\textbf{Encadrants :} & Thomas Clark \& Aurélien Houard \\
+\textbf{Laboratoire :} & Laboratoire d'Optique Appliquée (LOA) \\
+\textbf{Groupe :} & Filamentation et Interaction Laser-Matière (F-ILM) \\
+\textbf{Période :} & 13 avril -- 17 juillet 2026 \\
+\end{tabular}
+\end{titlepage}
+
+% SOMMAIRE
+\newpage
+\tableofcontents
+
+% -----------------------------------------------
+\newpage
+\section*{Organisation du stage}
+\addcontentsline{toc}{section}{Organisation du stage}
+
+Le stage s'est déroulé en présentiel au sein du Laboratoire d'Optique Appliquée,
+à Palaiseau, du 13 avril au 17 juillet 2026. 
+Le travail expérimental et d'analyse a été conduit quotidiennement avec Thomas Clark, ingénieur de recherche du groupe F-ILM, sous la supervision d'Aurélien Houard, directeur du groupe F-ILM.
+Les échanges et le suivi ont eu lieu de manière continue avec Thomas Clark ainsi que lors de réunions et de présentations avec l'ensemble du groupe. 
+
+% -----------------------------------------------
+\section{Introduction}
+
+Le guidage de décharges électriques par laser est un domaine actif depuis près de 30 ans, motivé par des applications aussi bien fondamentales qu'industrielles. La démonstration récente de guidage de la foudre sur le Mont Säntis en 2022 a été une étape décisive \cite{houard2023laser} : pour la première fois, un laser de haute cadence a permis de dévier plusieurs éclairs naturels vers un paratonnerre. Mais cette campagne a également suscitée de nouveux questionnements. Notamment, parmi les 4 éclairs guidés observés, tous ont été des éclairs positifs ascendants (ground-to-cloud). Cette proportion surprenante pourrait indiquer que le filament ne se contente pas de guider la décharge, mais pourrait même la déclencher \cite{walch2022study}. Alors que la compréhension de la physique interne d'une décharge guidée n'est pas encore complète, elle contient des implications directes pour de futures applications.  
+% pendant mont santis on a vu une quantité plus grande de rayons X avec le guidage de la foudre
+%bien documenté mais peu compris ? 
+\noindent Par ailleurs, lors de la campagne sur le mont Säntis, une émission de rayons X significativement plus intense a été détecté en présence du laser. Ces rayons X peuvent constituer un diagnostic indirect de ce champ électrique local. En effet, l'énergie maximale des électrons est directement reliée à la tension accélératrice effective dans le streamer. La plus grande quantité de rayons X détectée lors de la présence du laser peut donc indiquer une tension accélératrice, ainsi qu'un champ électrique plus fort au sein de l'éclair. La présence de rayons X dans la foudre ainsi que sur des arcs en laboratoire avec des tensions de l'ordre du MV est un phénomène qui commence à être documenté, fournissant ainsi des informations sur la physique des décharges.
+
+Par ailleurs, lors de la campagne au mont Säntis, une émission de rayons X significativement plus intense a été détectée en présence du laser que sans \cite{houard2023laser}. Ce résultat, encore inexpliqué, suggère que le guidage modifie le champ électrique local au sein de la décharge. Or les rayons X produits par bremsstrahlung par les électrons accélérés dans le champ intense en tête du streamer constituent un diagnostic indirect de ce champ électrique local : leur énergie maximale est directement reliée à la tension accélératrice effective. Des mesures X ont déjà été réalisées sur des arcs électriques en laboratoire et sur des éclairs déclenchés \cite{dwyer2005x}, fournissant des informations précieuses sur la dynamique des décharges. En revanche, aucune mesure n'a encore été effectuée spécifiquement sur des streamers ou leaders guidés par laser en conditions de laboratoire contrôlées. C'est une question que l'on a étudié au cours de ce stage. 
+
+Si le guidage par laser favorise la propagation du streamer, qui se retrouve concentré dans un fin canal et favorise la transition streamer $\rightarrow$ leader, on peut s'attendre à une augmentation du champ électrique local et donc de l'émission X. Mesurer et quantifier cet effet constitue à la fois un diagnostic sur la structure interne de la décharge guidée, et une première étape vers une meilleure compréhension des mécanismes en jeu, notamment en vue du déclenchement actif de la foudre par laser.
+
+Au-delà de ces applications atmosphériques, la maîtrise de décharges guidées à courte distance ouvre des perspectives nouvelles en chimie des plasmas, où les streamers froids pourraient être utilisés pour la dissociation contrôlée de molécules \cite{komuro}.
+
+C'est dans ce contexte que s'inscrit ce stage au sein du groupe F-ILM du LOA.
+
+
+
+
+%X pour diagnostic sur décharges guidées pour comprendre la structure des streamers guidés pour des applications genre déclenchement d'arcs guidés (conditions, longueurs d'arc) pour déclenchement de la foudre (après l'avoir guidé) ; et un autre truc jamais vu auparavant : utiliser les décharges guidées sur des petites distances pour voir si le streamer peut etre utiliser pour de la chimie des plasmas (dissociations).
+
+% -----------------------------------------------
+\section{Cadre du stage}
+
+\subsection{Le Laboratoire d'Optique Appliquée et le groupe F-ILM}
+
+Le Laboratoire d'Optique Appliquée (LOA) est une unité mixte de recherche CNRS / ENSTA Paris / École Polytechnique située à Palaiseau. Ce laboratoire se spécialise dans la physique des lasers intenses et de leurs interactions avec la matière, en couvrant des sujets tels que la génération d'impulsions attosecondes, l'accélération de particules, et l'interaction laser-plasma en général. 
+
+J'ai effectué mon stage dans le groupe Filamentation et Interaction Laser Matière (F-ILM), dont l'objet d'étude est la propagation d'impulsions laser ultracourtes intenses dans la matière, et plus particulièrement l'étude de la filamentation dans l'air, des propriétés physiques du filament, et de ses applications potentielles comme la générations d'ondes électromagnétiques/acoustiques ou encore le guidage de décharges électriques dans l'air.
+
+\subsection{Objectifs du stage}
+
+L'objectif principal de ce stage a été de mettre en place et de valider un dispositif expérimental de détection des rayons X émis lors de décharges électriques guidées et non guidées en laboratoire, afin de tester l'hypothèse selon laquelle le guidage par filament laser augmente le flux de photons X et leur énergie maximale. Cette démonstration, encore jamais effectuée, constituerait la signature d'un champ électrique local plus intense dans la décharge guidée.
+
+Ce travail s'est articulé autour de trois missions principales.
+
+\paragraph{Mise en place et validation du dispositif}
+L'environnement expérimental est particulièrement contraignant : 
+bruit électromagnétique intense de la bobine Tesla, incertitudes sur 
+la calibration du détecteur et sur la validité des mesures. Une part importante du stage a donc consisté à identifier et résoudre successivement ces problèmes, à modifier le montage en conséquence, et à valider le bon fonctionnement du détecteur par des mesures de calibration indépendantes.
+
+\paragraph{Acquisition de données}
+Une fois le dispositif installé, des spectres de rayons X ont été acquis sans laser, et avec laser à plusieurs tensions d'alimentation de la bobine Tesla, permettant d'étudier la dépendance de l'émission X avec le champ électrique appliqué.
+
+\paragraph{Analyse et interprétation}
+Les spectres obtenus ont ensuite été analysés pour en tirer le gain avec et sans guidage laser.
+
+Le rapport est organisé comme suit : la section~\ref{sec:physique} présente les éléments de physique nécessaires à la compréhension 
+de l'expérience : filamentation laser, physique des décharges, et émission X par bremsstrahlung. La section~\ref{sec:dispositif} décrit le dispositif expérimental et le protocole de mesure, ainsi que les difficultés rencontrées et les solutions apportées. Les résultats sont présentés et discutés en sections~\ref{sec:resultats}, avant une conclusion en section~\ref{sec:conclusion}.
+
+
+% -----------------------------------------------
+\section{Éléments théorique sur la génération de plasmas dans l'air}
+\label{sec:physique}
+
+\subsection{Laser CPA et impulsions intenses}
+L'invention des lasers femtosecondes a été permise par l'élaboration de la technique du Chirped Pulse Amplification (Amplification par Dérive de Fréquence), qui a fait l'objet du Prix Nobel de Physique de 2018 \cite{strickland1985compression}. Le principe de cette technique est d'allonger temporellement une impulsion ultra-courte, ce qui résulte en une puissance lumineuse bien plus faible au sein du milieu amplificateur et permet de ne pas l’abîmer. L'impulsion est ensuite recompressée temporellement pour être utilisée.
+L'utilisation de cette technique permet d'atteindre des puissances crête (par impulsion) du megawatt ($10^{6}$) au petawatt ($10^{15}$).
+Traditionnellement, les lasers Titane Saphire (Ti:Sa) étaient utilisés pour leurs très faibles durées d'impulsion (de l'ordre de 50 fs = $10^{-15}$s), au prix d'une faible cadence de tir pour des raisons de thermique. De ce fait, leur puissance moyenne reste modeste, de l'ordre de quelques Watts.
+Aujourd'hui, on voit une émergence des lasers Ytterbium YAG (Yb:YAG), dont la durée d'impulsion est de l'ordre de 1 ps = $10^{-12}$ s, mais avec une plus forte cadence de tir qui permet d'atteindre de fortes puissances moyennes (plusieurs centaines de Watts). 
+
+Le groupe F-ILM dispose de 3 lasers ultra intenses : 
+\begin{itemize}
+    \item Un laser Amplitude Ti:Sa centré à 800 nm, avec une énergie par impulsion de 200 mJ, et une cadence maximale de 10 Hz.
+    \item Un laser Thales Ti:Sa centré à 800 nm, d'énergie 15 mJ et une cadence maximale de 100 Hz.
+    \item Un laser Trumpf Yb:YAG centré à 1030 nm, d'énergie 200 mJ et de cadence 1 kHz.
+\end{itemize}
+
+C'est ce dernier laser  qui a été utilisé au cours de mon stage. Sa haute puissance moyenne de 200 W permet le maintien d'un canal d'air chaud indispensable au guidage de décharges électriques dans l'air. C'est ce laser qui a été utilisé lors de l'expérience de guidage de la foudre sur le Mont Säntis. \cite{houard2023laser}
+% avant plutot Ti:Sa avec faible durée mais faible cadence maintenant on utilise aussi Yt:YAG avec forte cadence mais plus grandes durées (ps). Le probleme de lasers ultras intenses et pourquoi on descend pas en fs est pour des problemes de thermique 
+
+%dans FILM il y a 3 lasers : 200 mJ 10 hz, 200mJ 1kHz, et 15 mJ 100Hz. Ici Yt:YAG 200 mJ 1 kHz
+
+
+\subsection{Filamentation laser dans l'air}
+
+\subsubsection*{Effet Kerr et auto-focalisation}
+Lorsque une onde lumineuse extrêmement intense se propage dans un milieu, des termes d'ordre supérieurs peuvent apparaître dans l'expression de son indice optique. Il peut alors être exprimé de la manière suivante : 
+
+\begin{equation}
+    n = \sqrt{1+\chi^{(1)}+\frac{3}{4}\chi^{(3)}\vert E_0\vert^2}\approx n_0 +n_2I,
+\end{equation}
+en développant en premier ordre pour $n_2I\ll n_0$ avec $I=\frac{1}{2}c\varepsilon_0n_0|E_0|^2$, où $n$ est l'indice optique du milieu, $\chi^{(i)}$ est la susceptibilité électrique d'ordre $i$ du milieu, $E_0$ l'amplitude du champ électrique, $n_0$ l'indice réfractif linéaire du milieu et $n_2$ l'indice réfractif non-linéaire défini comme $n_2 = \frac{3 \chi^{(3)}}{4n_0^2 c \varepsilon_0}$.
+
+On voit avec l'équation (1) que l'indice optique dépend de l'intensité de l'onde électromagnétique : c'est l'effet Kerr. \cite{walch2022study} En considérant le faisceau comme gaussien, l'intensité est plus faible en périphérie que sur l'axe. Le milieu se comporte alors comme une lentille convergente. 
+
+Bien sûr, il reste une compétition entre l'effet Kerr et la divergence naturelle du faisceau. Il existe donc un seuil critique de puissance $P_{cr}$ pour lequel l'effet Kerr prend le dessus (auto-focus) pour un faisceau de longueur d'onde $\lambda_0$, donné par \cite{uman2008art} : 
+
+\begin{equation}
+    P_{cr}=\frac{3,77\times\lambda_0^2}{8\pi\times n_0 \times n_2}
+\end{equation}
+
+Sans autres effets, l'effet Kerr pourrait continuer à focaliser le faisceau indéfiniment. Cependant, d'autres phénomènes vont amener à une défocalisation du faisceau laser. 
+
+\subsubsection*{Création de plasma et divergence du faisceau}
+
+Si les intensités sont suffisamment élevées, l'onde lumineuse va en se propageant ioniser le milieu qu'elle traverse, c'est à dire séparer certains électrons des atomes du milieu. Il existe plusieurs procédés d'ionisation : l'ionisation multiphotonique (l'absorption de plusieurs photons va permettre aux électrons liés de monter en énergie jusqu'à devenir des électrons libres) ; l'ionisation par effet tunnel (le champ électrique intense de l'onde lumineuse abaisse le potentiel coulombien de l'atome, permettant à l'électron de le franchir par effet tunnel) ;  et enfin l'ionisation colisionnelle dû au gain d'énergie de l'électron dans le champ laser pour de longues durées d'impulsions. 
+
+Cet ionisation du milieu mène à la création d'un plasma faiblement ionisé, dont l'indice optique est :
+\begin{equation}
+    n_{plasma}=(1+\frac{n_e}{n_c})^{-\frac{1}{2}}\approx1-\frac{1}{2}\frac{n_e}{n_c},
+\end{equation}
+où $n_e$ est la densité d'électrons libres et $n_c$ la densité critique à laquelle le plasma est réfléchissant à une certaine longueur d'onde \cite{walch2022study}. Encore en considérant un profil gaussien, l'intensité sera plus forte sur l'axe du faisceau et la densité électronique également. L'indice optique sera donc plus faible sur l'axe qu'à la périphérie : le plasma agit comme une lentille divergente. 
+
+\subsubsection*{Régime de filamentation}
+
+Dans une impulsion très intense qui se propage dans l'air, il y a donc en permanence une compétition entre la divergence naturelle du faisceau, l'auto-focalisation due à l'effet Kerr, et la défocalisation du plasma. 
+
+Pour résumer :
+\begin{itemize}
+    \item Au départ, l'impulsion est trop peu intense pour ioniser l'air. L'effet Kerr domine, le faiceau s'auto-focalise, et l'intensité augmente. 
+    \item A mesure que le faisceau se focalise, l'intensité devient suffisamment élevée pour ioniser le milieu par divers procédés. Le plasma ainsi créé défocalise le faisceau, diminuant l'intensité.
+    \item L'intensité ayant diminuée, l'effet Kerr reprend le dessus, puis la défocalisation du plasma.  
+\end{itemize}
+
+Ce cycle peut-être répété sur des longues distances, formant une fine colonne de plasma faiblement ionisé d'un diamètre d'environ 100 $\mu$m sur des distances allant jusqu'à plusieurs centaines de mètres. \cite{durand2013kilometer}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{kerr_focus.png}
+    \caption{En haut : représentation schématique de la filamentation, fait par Aurélien Houard.
+    En bas, photo prise par Pierre Walch dans le cadre de sa thèse d'un filament obtenu avec une impulsion laser de 2,5 mJ, 50 fs, à 800 nm \cite{walch2022study}}
+    \label{fig:filamentation}
+\end{figure}
+
+\subsubsection*{Création d'un canal chaud}
+
+La relaxation du plasma après le passage de l'impulsion laser chauffe localement l'air. Ce canal chaud présente une densité, et donc une pression locale $P$, réduite par rapport à l'air ambiant.
+
+
+
+\subsection{Décharges électriques}
+
+L'utilisation de lasers intenses n'est pas la seule façon de créer un plasma dans l'air. L'utilisation de systèmes électriques associés à des fortes tensions peuvent mener à la création de plasmas par des mécanismes différents de ceux présentés auparavant. Aussi, nous verrons que le produit $Pd$ est fondamental dans la propagation des décharges dans l'air. Le canal chaud créé par laser offre un chemin de moindre résistance à la décharge, favorisant l'apparition d'arc électrique. 
+
+% L'utilisation de laser ultra intense n'est pas le seul moyen de créer un plasma, l'utilisation de système électrique associé à des fortes tensions peuvent mener à la création d'un plasma, ceci par des méchanismes différents de ceux présentés auparavant.
+
+\subsubsection{Avalanche électronique de Townsend}
+
+On trouve naturellement dans l'air ambiant une densité d'électrons libres de $10^8$--$10^{10}$ par cm$^{-3}$ due par exemple à la radioactivité naturelle et au rayonnement cosmique. En présence de champ électriques forts (quelques kV/cm), ces électrons peuvent suffisament gagner en énergie pour ioniser le milieu. Pour comprendre la création d'un plasma par ce mécanisme, considérons un cas hypothétique : \textbf{l'avalanche électronique de Townsend}. \newline
+%intro particules cosmique 10^8 et 10^10 m-3, dans ce cas ces sources libres peuvent dans le cas de forts champs électriques (qq kV/cm) gagner assez d'énergie pour ioniser le milieu.
+%Pour comprendre la création de ce plasma on considère alors un cas hypothétique parfait qui est l'avalanche électronique de Townsend
+
+Commençons par visualiser un électron libre placé dans un champ électrique $E$ entre deux électrodes séparées par une distance $d$. Cet électron sera accéléré vers l'anode jusqu'à subir une collision avec un atome présent dans l'air. Si l'énergie cinétique acquise par l'électron est suffisante, la collision est dite "ionisante" : il en résulte alors 2 électrons et un ion. Ces deux électrons sont à leur tour accélérés et sont susceptibles de provoquer d'autres ionisation : c'est l'avalanche électronique de Townsend \cite{rax2005physique}.
+
+
+Ce processus est caractérisé par le \textit{premier coefficient de Townsend} $\alpha$ défini comme le nombre moyen d'ionisation produite par un 1 électron par unité de longueur. Si $n_0$ électrons partent de la cathode, on a après un parcours $x$ : 
+
+\begin{equation}
+    n(x)=n_0\exp(\alpha x) 
+\end{equation}
+
+Le coefficient $\alpha$ dépend de la capacité des électrons à acquérir suffisamment d'énergie pour que les collisions soient ionisantes. On peut donc comprendre intuitivement que $\alpha$ dépend de $E$ pour acquérir son énergie, mais également de la pression $P$ pour avoir le temps d'acquérir de l'énergie avant de subir une collision. En fait, on peut montrer que $\alpha$ ne dépend que de $E$ et $P$ : 
+
+\begin{equation}
+    \alpha = P\times A \exp(-\frac{B}{E/P}),
+\end{equation}
+
+où $A$ et $B$ sont des coefficients qui dépendent du gaz. C'est donc l'énergie acquise par un électron entre deux collisions qui gouverne l'ionisation, plutôt que l'énergie seule. Via le rapport $\frac{E}{P}$, $\alpha$ dépend du champ réduit $E/N$, où $N$ est la densité de particules neutres. L'énergie moyenne des électrons au sein du milieu dépend du rapport $E/N$, pour laquelle est utilisé l'unité Townsend définie par $1$ Td $=10^{-17}$ V/cm$^2$.
+
+\subsubsection{Condition de claquage }
+
+Seule, l'avalanche électronique ne suffit pas à entretenir une décharge puisque les électrons finissent par atteindre l'anode et être absorbés. En fait, les ions positifs sont accélérés vers la cathode et peuvent également créer une source d’électrons secondaires en frappant la cathode. Ce mécanisme est caractérisé par le \textit{second coefficient de Townsend}  $\gamma$ (qui ne dépend que de la nature de la cathode), défini comme le nombre moyen d'électrons secondaires créé par ion incident. La décharge initiale sera donc entrenue si chaque avalanche produit au moins un électron secondaire, ce qui mène à la relation suivante : 
+
+\begin{equation}
+    \gamma \left( e^{\alpha d} - 1 \right) = 1,
+\end{equation}
+
+ce qui donne, pour $e^{\alpha d} \gg 1$ (très grand nombre d'ionisation par électron) :
+
+\begin{equation}
+    \alpha d = \ln\!\left(1 + \frac{1}{\gamma}\right).
+\end{equation}
+
+Cette relation est appelée \textit{critère de Townsend} et fixe la valeur minimale du produit $\alpha d$ nécessaire au claquage. Puisque $\alpha$ ne dépend que de $E$ et $P$ cette condition relie $V$, $P$ et $d$. Cela mène naturellement à la loi de Paschen.
+
+\subsubsection{Loi de Paschen}
+
+L'analyse des dépendances paramétriques du critère de Townsend permet d'aboutir à la relation suivante, qui exprime le rapport entre le potentiel électrique $V$ et le potentiel minimum de claquage $V^*$ par rapport à la pression $P$, la distance inter-électrodes $d$, et la longueur critique $d^*$ : 
+
+\begin{equation}
+    \frac{V}{V^*}=\frac{\frac{Pd}{Pd^*}}{1+\log\frac{Pd}{Pd^*}}
+\end{equation}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{paschen.png}
+    \caption{Courbe de Paschen, tiré de \cite{rax2005physique}.}
+    \label{fig:paschen}
+\end{figure}
+
+La loi de Paschen est représentée Figure \ref{fig:paschen}, où l'on y observe visuellement la présence d'un minimum, i.e. \textbf{un compromis optimal entre pression et tension qui assure le claquage} : le \textit{minimum de Paschen}. Son existence s'explique intuitivement en voyant qu'à tension donnée et basse pression le libre parcours des électrons est long et il y a donc peu de collisions ionisantes ; tandis qu'à haute pression, les collisions sont nombreuses mais les électrons n'ont pas le temps d'acquérir l'énergie cinétique suffisant pour être ionisants. Le filament laser est donc un canal sous-dense qui facilite le déclenchement d'un arc électrique en optimisant la loi de Paschen. 
+
+\subsubsection{Impact du filament laser dans le guidage de décharges électriques}
+
+Le rôle du filament est donc double : 
+\begin{itemize}
+    \item Le filament laisse derrière lui un canal de plasma faiblement ionisé, avec une densité électronique de l'ordre de $10^{16}$ cm$^{-3}$. Ces électrons libres constituent une population initiale $n_0$ bien plus élevée que dans l'air non perturbé.D'après l'équation (4), une valeur de $n_0$ plus élevée se traduit directement par un plus grand nombre d'électrons à chaque étape de l'avalanche. Le seuil de déclenchement de la décharge est donc abaissé, et la décharge s'établit préférentiellement le long du canal pré-ionisé.
+    \item Nous avons vu qu'en se relaxant, le plasma du filament laser chauffe l'air ambiant. En chauffant, l'air subit une expansion, ce qui diminue sa densité et sa pression. Sur la courbe de Paschen, Figure \ref{fig:paschen}, on voit que diminuer la pression équivaut à se déplacer vers la gauche en direction de l'optimum. Le filament permet donc de chauffer l'air et d'abaisser la tension de claquage. Le chauffage permet donc aussi d'obtenir un canal le long duquel la décharge s'établit préférentiellement. 
+\end{itemize}
+
+%Aussi, un résultat important de \cite{da2013dynamics} est que le temps 
+%caractéristique $\tau_h$ pour chauffer le canal jusqu'à 2000 K est fonction de la densité de l'air (à basse altitude) comme :
+
+%\begin{equation}
+%    \tau_h \propto \frac{1}{N^2},
+%\end{equation}
+
+%Une diminution de $\Delta N$ entraîne également une diminution de $\tau_h$, favorisant ainsi la transition vers le régime leader.\newline
+
+%\underline{Le rôle du filament laser est donc double} : 
+%\begin{itemize}
+ %   \item En pré-ionisant l'air ambiant, il offre un canal privilégié dans laquelle la décharge peut s'amorcer ; 
+%    \item En chauffant l'air ambiant, il abaisse la tension de claquage et aide aussi la formation de la décharge. Le chauffage a aussi pour effet de diminuer la densité, aidant le développement de l'instabilité TI (Figure \ref{fig:leader_process}) qui mène à la création d'un leader chaud et conducteur.
+%\end{itemize}
+
+
+\subsection{Décharges électriques dans l'air}
+
+
+Le modèle de Townsend explique bien le processus de claquage pour de faibles pressions et une faible distance inter-électrodes. Cependant, deux point importants sont à considérer : 
+\newline
+\begin{itemize}
+    \item Le modèle de Townsend fait l'hypothèse d'un champ électrique uniforme entre les deux électrodes. Hors, à pression atmosphérique, le libre parcours des électrons est très court, ce qui peut aboutir à de fortes concentrations locales de charges et donc à de fortes distorsions locales du champ électrique.
+    \item Aussi, le temps de migration des ions vers l'anode est très long (les ions sont beaucoup plus lourds que les électrons) par rapport au temps de développement de l'avalanche électronique. Il n'est donc pas forcément possible à l'émission secondaire de jouer le rôle d’entretien de la décharge : celle-ci est établie bien avant que les ions puissent atteindre la cathode. \newline
+\end{itemize}
+
+
+\noindent Dans ce régime, il faut donc considérer d'autres mécanismes de propagation des décharges.
+
+\subsubsection{Les streamers}
+
+Considérons une pointe portée à un fort potentiel positif, plongée dans 
+l'air (principalement composé de diazote N$_2$ et de dioxygène O$_2$). 
+Les électrons naturellement présents dans l'air sont accélérés vers 
+la pointe. Avant d'y arriver, certains entrent en collision avec les 
+molécules de gaz. Trois types de collisions sont possibles :
+
+
+\begin{itemize}
+    \item[(i)] Si l'énergie de l'électron est suffisante, la collision peut être \textit{ionisante} : elle arrache un électron à la molécule et déclenche une avalanche électronique, comme décrit dans la partie précédente.
+    \item[(ii)] Sinon, la collision peut être \textit{excitante} : l'électron transfère son énergie à la molécule sans l'ioniser, faisant monter un de ses électrons vers un niveau d'énergie plus élevé.
+    \item[(iii)] Finalement, la collision peut être élastique. Ces collisions sont à l'origine de la diffusion élastique des électrons, et donc à une diminution de la charge volumique au sein du streamer. 
+\end{itemize}
+%parler de collisions élastiques/scattering elastic - déviation 
+Ces processus ont des conséquences complémentaires qui sont au cœur du mécanisme de propagation du streamer.\newline
+
+
+\noindent Les avalanches électroniques issues des collisions ionisantes créent 
+localement beaucoup d'ions positifs. Ces ions, bien plus lourds que les 
+électrons, sont quasi-immobiles à l'échelle de temps de l'avalanche. Il 
+se forme donc une zone de forte concentration de charges positives (charge d'espace) qui renforce le champ électrique en avant du front d'ionisation.\newline
+
+
+\noindent Parallèlement, les molécules de N$_2$ excitées par les collisions (ii) se désexcitent en quelques nanosecondes en émettant des photons ultraviolets. Ces photons se propagent en avant du front et ionisent les molécules de O$_2$ (photoionisation). Les 
+électrons ainsi libérés se trouvent dans la zone de champ renforcé par 
+la charge d'espace et sont fortement  accélérés vers la tête du streamer, 
+alimentant de nouvelles avalanches encore plus loin.\newline
+
+Le streamer se propage ainsi de façon autonome, par photoionisation 
+successive, sans avoir besoin d'une contre-électrode. C'est une 
+\textit{onde d'ionisation} auto-entretenue, dont la vitesse de 
+propagation est de l'ordre de $10^5-10^6$ m/s \cite{nijdam2020physics}. Ce mécanisme est illustré Figure \ref{fig:streamer_pos}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{schema_streamer_pos.png}
+    \caption{Schéma d'un streamer positif se propageant depuis une pointe chargée positivement (à gauche). La tête et l'enveloppe du streamer sont chargées positivement (charge d'espace). Les molécules de N$_2$ excitées en tête du streamer émettent des photons UV qui ionisent les molécules de O$_2$ en avant du front. Les électrons libérés sont accélérés vers la tête du streamer, permettant sa propagation.}
+    \label{fig:streamer_pos}
+\end{figure}
+%introduire le chauffage dû au courant J.E regarder dans le papier sur les leader
+Il existe également les streamers "négatifs", pour lesquels les électrons sont simplement accélérés de l'électrode vers l'avant du streamer. Là encore, une source d'électron secondaire vient des ionisations par impact dans la zone de charge d'espace, qui permet le déclenchement de nouvelles cascades électroniques. 
+
+Les streamers positifs et négatifs sont donc deux mécanismes propagation d'une onde d'ionisation, dont la principale différence se trouve dans la production d'électrons secondaires. Cependant, ces deux types de streamers se propagent dans la même direction, à partir de l'électrode.
+
+Dans le cas des streamers positifs, les électrons sont accélérés vers la tête depuis plus loin, ce qui aboutit à une plus forte concentration de charge et donc à un champ électrique plus fort. Les streamers positifs se propagent donc plus facilement que les streamers négatifs. Expérimentalement, on observe des streamers positifs dans l'air à partir de 5 kV, contre 40 kV pour les streamers négatifs. 
+\cite{nijdam2020physics} \newline   
+
+
+Les streamers ont des caractéristiques importantes qui les différencient du \textit{leader}, présenté dans la partie suivante :
+\begin{itemize}
+    \item Un streamer est un canal de plasma froid : sa température est proche de la température ambiante et sa densité électronique reste faible ($\sim 10^{13}$--$10^{14}$ cm$^{-3}$).
+    \item Le courant électrique circulant dans le canal streamer produit un chauffage par effet Joule $\dot{q} = \vec{J}\cdot\vec{E}$, où $\vec{J}$ est la densité de courant et $\vec{E}$ le champ électrique local. C'est ce dépôt d'énergie qui, s'il est suffisant, peut déclencher la transition vers un régime de décharge plus chaud : le \textit{leader}.
+\end{itemize}
+
+
+
+
+% parler des caractéristiques d'un streamer, peu ionisé et à température ambiante
+\subsubsection{Transition streamer $\rightarrow$ leader}
+
+Le mécanisme du streamer décrit un canal de plasma froid : les électrons ont beau y être énergétiques, les molécules du gaz sont froides. La transition vers un canal chaud et auto-entrenue à forte conductivité peut-être décrit par un processus d'instabilité "thermique-ionisationnel" (TI), illustré Figure \ref{fig:leader_process}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{leader_process.png}
+    \caption{Représentation schématique du processus de formation et d'entretien d'un leader, tiré de \cite{da2013dynamics}}
+    \label{fig:leader_process}
+\end{figure}
+
+Cette instabilité, qui mène à la formation d'un leader, peut-être initiée à partir de n'importe laquelle des ces étapes. Dans le cas d'un développement à partir de streamers, les détachements électroniques $\Delta n_e$ sont les principaux responsables du développement de leaders. A partir de là :
+
+\begin{itemize}
+    \item Une augmentation des détachements électroniques $\Delta n_e$ mène à une augmentation de la chaleur $\Delta Q_e$ par effet Joule, qui provoque une augmentation de la température $\Delta T$.
+    \item Lors de la décharge, une grande partie de l'énergie colisionnelle est stockée sous forme d'énergie vibrationnelle. Une augmentation de $\Delta T$ augmente le taux de relaxation vibrationnelle (VT Relaxation), qui mène de nouveau à une augmentation de la température.
+    \item L'augmentation de $\Delta T$ a pour conséquence l’expansion du canal, une diminution de sa densité $\Delta N$, et donc une augmentation du champ électrique réduit dans le canal $\Delta(E/N)$. L'augmentation de la température $\Delta T $ et du champ réduit $\Delta (E/N)$ mènent à l'augmentation du taux de production d'électrons $\Delta S_e$.
+    \item L'augmentation de $\Delta S_e$ mène à une augmentation de $\Delta n_e$, fermant ainsi la boucle.
+\end{itemize}
+
+Cette boucle est auto-amplifiée : une perturbation initiale de $\Delta n_e$ croît de manière irréversible jusqu'à atteindre une température de l'ordre de 5\,000K. A cette température, les ionisations se font principalement par "ionisation associative thermique", en particulier lors de la réaction chimique N + O $\rightarrow$ NO$^+$ + e$^-$ qui ne nécessite pas de champ électrique élevé. Le canal devient alors hautement conducteur et auto-entretenu : c'est le leader. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{leader_streamer_guide.png}
+    \caption{Photo d'une décharge leader guidée vers la gauche prise au LOA}
+    \label{fig:leader_photo}
+\end{figure}
+
+Sur la Figure \ref{fig:leader_photo}, on voit à gauche en bout de leader plusieurs branches de streamer qui se propagent. Tout à gauche, sur une contre électrode, une onde d'ionisation se propage vers la droite. En faisant se rencontrer les deux leaders, le courant pourra circuler et chauffer l'air afin de former un arc électrique.
+
+\subsubsection{Arc électrique}
+
+Les arcs électriques sont caractérisé par des températures très élevées allant de 15\,000-30\,000K, avec des courants de l'ordre de la centaine d'ampères crête. \cite{lowke2004physics} A ces températures, le gaz est ionisé thermiquement, et le champ électrique nécessaire pour maintenir le canal est extrêmement faible. 
+
+Lorsqu'un éclair s'abat, le "return stroke" est un arc électrique : il se reconnaît à sa très forte intensité lumineuse, ou encore au claquement sonore bien plus puissant. En laboratoire, la création d'un arc est permise en proposant à la pointe de la bobine Tesla une contre électrode : le courant peut alors circuler librement, chauffant très fort l'air. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{arc_guide.png}
+    \caption{Photo d'un arc électrique guidé prise au LOA. La couleur blanche et la forte intensité lumineuse de l'arc provient d'émissions sur toute la gamme visible ainsi que du rayonnement du corps noir.}
+    \label{fig:placeholder}
+\end{figure}
+
+\subsection{Émission de rayons X dans les décharges}
+
+
+\subsubsection*{Rayons X caractéristiques}
+
+Les particules de hautes énergies (photon ou électron principalement) peuvent, en se heurtant à des atomes, éjecter des électrons de cœur (fortement lié au noyau). Pour combler le vide, des électrons de plus basse énergie descendent vers les couches plus liés en émettant un photon dans la gamme des rayons X. Les transitions entre couches électroniques, et donc les spectres X observés en bombardant une cible, sont donc caractéristique de l’élément observé. 
+
+En particulier, on nomme K$\alpha$ la transition vers la couche K (la plus proche du noyau) depuis la couche L ; ou encore K$\beta$ la transition vers la couche K depuis la couche M (la troisième couche). 
+
+%Lors de notre expérience, nous avons pu observer des raies caractéristiques à deux reprises : 
+%\begin{itemize}
+%    \item Lors de décharges hautes tensions, en provenance de la pointe métallique en laiton (cuivre + zinc) ou alliage de tungstène. Ces observations, bien que non prévues initialement, ont constitué un élément de validation du dispositif de détection. ;
+%    \item Lors de la calibration du détecteur à l'aide d'un tube de rayons X, des raies de référence connues ainsi que des filtres ont permis de vérifier la calibration en énergie du détecteur.
+%\end{itemize}
+
+\subsubsection*{Bremsstrahlung}
+Comme décrit précédemment, les électrons sont accélérés à haute énergie au voisinage de la tête du streamer. Ils subissent également des décélerations brutales en interagissant avec les champ des noyaux et de l'électrode. Hors d'après les lois de l'électromagnétisme, toute charge accélérée rayonne : c'est le Bremmstrahlung, ou rayonnement continu de freinage. 
+
+Le spectre de ce rayonnement est continu, avec une coupure nette à une énergie $E_0$, l'énergie maximale des photons émis qui correspond à l'énergie maximale des électrons.
+
+\begin{equation}
+    E_0 = e U,
+\end{equation}
+
+où $e$ est la charge électrique des électrons et $U$ la tension électrique locale à laquelle l'électron est soumis. 
+
+L'émission X par bremsstrahlung lors de décharges électriques dans l'air est un phénomène encore assez peu documenté, aussi bien en laboratoire que dans les éclairs naturels \cite{da2013dynamics}. Dans les deux cas, le mécanisme est identique : des électrons sont accélérés à des énergies de plusieurs dizaines de keV dans le champ électrique intense en tête du streamer, et émettent un rayonnement X en interagissant avec les molécules d'air ou les électrodes.
+
+L'énergie des photons émis est donc directement liée à l'intensité du champ électrique local. Un champ plus fort accélère les électrons à de plus hautes énergies, produisant des photons X plus énergétiques et un flux plus important.
+
+
+% Raies K-alpha 
+
+\subsection{Mesure de rayons X dans les arcs et streamers - Etat de l'art}
+
+L'émission de rayons X lors de décharges électriques est un phénomène documenté depuis le début des années 2000. La première mesure non-ambigüe de rayons de X produits par des éclairs naturels a été réalisé par Moore et al. \cite{moore2001energetic} dans le cadre d'éclairs négatifs ground-to-cloud. Suite à cette étude, des expériences ont été menées en Floride sur des éclairs déclenchés par fusée par Dwyer et al., révélant des émissions X lors des phases leader avec des énergies allant de quelques centaines de keV à plusieurs dizaines de MeV \cite{dwyer2005x,dwyer2004measurements}.
+
+Des expériences en laboratoire ont cherchées à reproduire puis caractériser ces émissions sur des décharges de quelques mètres. En parallèle des expériences, des modèles numériques basé sur des simulations Monte-Carlo ont été développé pour reproduire les émissions X de décharges négatives d'un mètre sous 1 MV, identifiant la rencontre de streamers de polarités opposées comme mécanisme principal d'accélération des électrons, avec des énergies caractéristiques de photons de l'ordre de 160 keV \cite{kochkin2016analyzing} avec un tension appliquée de 1 MV. Hettiarachchi et al. ont étudié la distribution en énergie des rayons X produits par des étincelles négatives de 1 m sous une tension de 950 kV \cite{hettiarachchi2017energy}, montrant que le spectre est bien décrit par un spectre de bremsstrahlung avec une énergie maximale de l'ordre de 200 à 250 keV et une énergie moyenne autour de 50 keV. Da Silva et al. \cite{da2017laboratory} ont démontré la présence de rayons X dans des décharges streamer de quelques centimètres à 100 kV. Un résultat particulièrement intéressant de leur étude est que la détection de rayons X est plus fréquente lorsque le streamer n'est pas suivi d'un claquage. %Cela pourrait s'expliquer par le fait que lorsque le claquage n'est pas encore arrivé, les streamers peuvent continuer de se développer et il y a donc plus de chances d'observer des X.%pas sa place ici plutôt quand tu parles du détecteur L'émission de nombreux rayons X sur des temps très courts cause un "pile-up" sur le détecteur, qui détecte plusieurs photons comme un seul. 
+
+Ces travaux mettent en évidence certaines difficultés intrinsèques à la mesure de rayons X dans les décharges. D'abord, les photons X en dessous de 20 keV sont tous absorbés dans l'air ; et ceux entre 20 et 50 keV sont fortement absorbés par l'air sur des distances de l'ordre du mètre, ce qui contraint le placement du détecteur et fixe une limite inférieure de détection. Ensuite, les émissions X ne se produisent pas lors de chaque décharge : Kochkin et al. rapportent un taux de détection de seulement 20 à 40\% selon la position du détecteur \cite{kochkin2016analyzing}. Enfin, le faible nombre de photons par décharge et le  pile-up du détecteur rendent la mesure quantitative très difficile.
+
+Plus récemment, des mesures X ont également été réalisées sur des éclairs ascendants positifs à la tour du Säntis \cite{oregel2024direct}. Ces travaux associent pour la première fois directement la propagation par bonds du leader ascendant négatif dans des éclairs positifs avec l'émission de rayons X. Les énergies mesurées sont de l'ordre de 50 keV.
+
+Concernant le guidage laser, l'article de Houard et al. rapporte que le nombre de salves de rayons X détectées lors des éclairs guidés au Mont Säntis était nettement supérieur à celui observé en l'absence du laser (4,3 salves par événement avec laser contre 1 sans laser) \cite{houard2023laser}. Ce résultat, s'il est significatif, suggère que le guidage par laser modifie substantiellement la dynamique des décharges et l'accélération des électrons dans le streamer.
+
+Le sujet de mon stage s'inscrit dans cette problématique en cherchant à reproduire et quantifier l'effet du guidage par laser sur l'émission X de leaders guidés d'environ 1 m. Par rapport aux expériences en laboratoire pré-existantes, notre dispositif expérimental présente deux différences importantes : 
+
+\begin{itemize}
+    \item D'abord, la décharge est produite avec une pointe sans contre-électrode définie, ce qui correspond davantage aux conditions physiques d'un éclair naturel.
+    \item Ensuite, et surtout, la présence du filament laser permet de considérer systématiquement l'émission de rayons X avec et sans guidage dans des conditions expérimentales par ailleurs identiques. L'utilisation du laser pour guider les streamers offre à l'expérience une bonne répétabilité puisque les décharges prennent toujours le même chemin, au contraire des chemins tortueux emprunté par les décharges non guidées.
+\end{itemize}
+
+Comme nous travaillons à plus basses tensions que dans les études présentées ci-dessus ($\sim 300$ kV contre $\sim 1$ MV), nous nous attendons à trouver des X dans une gamme d'énergie située entre 20 et 150 keV. 
+
+%mentionner Laboratory measurements of X-ray emissions from centimeter-long streamer corona discharges et ce qu'on fait différement d'eux, en particulier pas de contre électrode et aussi détecteur qui donne l'énergie mais pas la temporalité
+%problèmes intrinsèques à la détection de X : on cherche à détecter les X mais la plupart sont autour de 20 keV sauf qu'on peut pas se foutre juste à coté de la source donc ils sont absorbés. 
+%rappel que f-ilm à détécté plus de X à Santis 
+
+%la foudre génère des particules haute énergie comme l'ont démontré des papiers (upward positive flashes). pas bien compris, certains ont essayé de le reproduire (laboratory measurements + energy distribution, analyzing x-ray emissions) et ce qui nous intéresse c'est que a santis y'avait plus de X avec laser donc plus directif avec laser ou plus intense en terme de X et le but ici est de reproduire ici ces résultats sur des décahrges guidées de quelques mètres pour voir si on a aussi plus de X avec laser que sans laser. Aussi dans le papier de la foudre, de 20keV à 20 MeV. Nous on se place entre 20 keV et 150 keV car on travaille àdes tensions plus basses et 20 keV c'est la limite à partir de laquelle tous les X ne sont pas direct absorbés dans l'air. 
+
+
+
+% -----------------------------------------------
+\section{Dispositif expérimental et protocole}
+\label{sec:dispositif}
+\subsection{Dispositif expérimental}
+
+\subsubsection*{Laser et création du filament}
+Le laser utilisé est un Yb:YAG de longueur d'onde 1\,030 nm de la marque Trumpf conçu spécialement pour l'expérience de guidage de la foudre. Il délivre des impulsions de 1 ps, avec une énergie de 200 mJ à une cadence de 1 kHz. 
+%?
+Le faisceau est focalisé par une lentille convergente de longueur focale $f = 5$ m, de façon à ce que le waist du faisceau soit peu après la pointe haute tension de la bobine Tesla. Le filament se forme alors en dessous de la pointe, créant un canal de plasma faiblement conducteur au niveau de celle-ci. \ref{fig:filament_pointe}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{filament_pointe.JPG}
+    \caption{Photo du filament créé par laser, qui se forme au niveau de la pointe.}
+    \label{fig:filament_pointe}
+\end{figure}
+
+L'utilisation d'un ventilateur est indispensable pour renouveler l'air froid et créer un nouveau canal "propre" à chaque tir. 
+
+\subsubsection*{Source haute tension}
+
+La source haute tension utilisée est une bobine Tesla fabriquée par un ancien membre du groupe F-ILM, Leonid Arantchouk. \cite{arantchouk2014large} 
+
+Une bobine Tesla est un transformateur de puissance fonctionnant avec un courant alternatif à très haute fréquence et permettant d'obtenir de très hautes tensions. Le système fonctionne grâce à un transfert d'énergie par induction électromagnétique entre deux circuits RLC couplés : 
+\begin{itemize}
+    \item \textbf{Un circuit primaire} stocke l'énergie électrique dans un condensateur, puis la libère brutalement grâce à un transistor dans une bobine courte d'une dizaine de spires environ. Cela créer un champ magnétique oscillant à haute fréquence.
+    \item \textbf{Un circuit secondaire} : une bobine longue de plusieurs centaines de spires capte ce champ magnétique, qui induit une différence de potentiel aux bornes de celle-ci proportionnelle au nombre de spires. 
+\end{itemize}
+La tension s'accumule alors au sommet de la structure, permettant d'atteindre des tensions de plusieurs centaines de kV, voire plusieurs MV pour les modèles les plus performants. Une pointe métallique permet de concentrer la tension sur une surface réduite grâce à l'effet de pointe, assurant ainsi le claquage de l'air. 
+
+Au cours de mon stage, la bobine Tesla du groupe F-ILM a été alimentée par des tensions entre 11 et 14 kV avec un gain de 21, produisant donc en sortie des tensions entre 230 et 294 kV. La fréquence d'oscillation de la bobine Tesla est de 100 kHz, ce qui génère un champ électromagnétique parasite intense dans l'environnement. Pour cette raison, l'ensemble des appareils sensibles est alimenté via des onduleurs pour les protéger des surtensions induites par la bobine. En effet, certains appareils ont déjà été détruits par ces impulsions par le passé.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{photo_tesla.png}
+    \caption{Photo de la bobine Tesla utilisée, tirée de \cite{arantchouk2014large} }
+    \label{fig:placeholder}
+\end{figure}
+
+La pointe haute tension, dont la composition a varié au cours du stage, est placée à la verticale du foyer laser. Une contre-électrode est présente pour permettre l'étude de la phase arc, mais les mesures d'émission X présentées dans ce rapport concernent principalement la phase streamer/leader, antérieure à la formation de l'arc.
+
+Une antenne capacitive dirigée vers la partie torique de la bobine Tesla permet de connaître sa tension et de l'envoyer à un oscilloscope, qui permet de visualiser le signal. 
+
+% l'antenne, de capacité fixe, se charge, un courant circule circule entre l'antenne et la masse. la tension mesurée aux bornes du condensateur est la meme (en attenuée) qu'au niveau du tore 
+
+\subsubsection*{Synchronisation Laser-Tesla}
+%peut être ajouter dans la partie filamentation la durée de vie du filament et du canal chaud ? 
+Le laser étant pulsé et le filament ne pouvant se maintenir que quelques nanosecondes dans l'air, il est impératif de synchroniser l'instant de la décharge avec le passage du laser. 
+
+Un générateur de délai est synchronisé au départ de l'impulsion laser, et ajoute un délai correspondant au temps de propagation du laser jusqu'à la pointe. Celui-ci permet de décharger la Tesla à la cadence voulue (de l'ordre de quelques Hz) juste après le passage du laser, de sorte à ce que le filament laser soit présent lors de la décharge.
+
+Une photodiode placée derrière un miroir du montage permet de visualiser à l'oscilloscope le passage de l'impulsion laser et de le situer par rapport au signal de la bobine Tesla, voir Figure \ref{fig:oscillo_synchro}. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{synchro_oscillo.png}
+    \caption{Signal mesuré sur l'oscilloscope avec une tension d'entrée de 12,5 kV. Le pic du signal de la photodiode correspond au passage de l'impulsion laser peu après le lancement de la décharge de la bobine Tesla.}
+    \label{fig:oscillo_synchro}
+\end{figure}
+
+\subsubsection*{Détecteur de rayons X}
+
+Le détecteur utilisé lors de cette expérience était un détecteur CdTe (Tellure de Cadmium) de la marque Amptek. 
+
+
+Le CdTe est un semi-conducteur à large gap et haute densité. Lorsque des rayons X pénètre le cristal de CdTe, il peut éjecter un électron présent par effet photoélectrique ou diffusion Compton. En se déplaçant dans le cristal, cet électron va à son tour exciter d'autres électrons de la bande de valence vers la bande de conduction, créant une paire électron-trou. Le nombre de paires électron-trou créé est proportionnel à l'énergie du rayon X incident. Pour collecter les charges (mesurer le nombre de paires électron-trou), \textbf{une tension de 500 V est appliquée aux bornes du cristal de CdTe avec des électrodes}. Le déplacement de charges créer un courant électrique qui est mesuré et permet de remonter à l'énergie du photon X. 
+
+Ce type de détecteur est particulièrement adapté à l'étude de décharges dans la mesure où il permet la détection de photons d'énergie allant jusqu'à 150 keV. 
+
+Le détecteur est placé à une distance variable de la pointe, entre 
+75 cm et plus de 2 m selon les configurations testées. L'ensemble 
+détecteur et ordinateur d'acquisition est placé dans une enceinte métallique fermée agissant comme une cage de Faraday afin de le protéger du bruit électromagnétique de la bobine Tesla. Comme un trou est présent dans la cage pour que le détecteur puisse voir la décharge, une fine couche d'aluminium d'environ 0.1 mm d'épaisseur
+
+\subsubsection*{Tube sous vide}
+
+Un obstacle courant lors de la détection de rayons X est que les photons de seulement quelques kV sont largement absorbés dans l'air (voir Figure \ref{fig:abs_X}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{transmission_air_alu.png}
+    \caption{Courbes de transmissions des X dans l'air et dans l'aluminium en fonction de leur énergie. Données issues du CXRO. }
+    \label{fig:abs_X}
+\end{figure}
+
+Comme il n'est pas possible de mettre le détecteur trop proche de la pointe en raison des risques de décharges et du bruit des impulsions électromagnétiques, un tube de vide a été placé entre la pointe et le détecteur. Cela permet de limiter l'absorption des X de basse énergie, tout en diminuant le bruit électromagnétique de la Tesla. 
+
+Pour faire le vide, une combinaison pompe primaire + pompe turbomoléculaire (ou pompe turbo) a été utilisé. Le principe est le suivant : 
+
+\begin{itemize}
+    \item Tout d'abord, une pompe primaire (par exemple une pompe à palette ou à vis) permet d'aspirer la masse d'air présente dans le tube. Ainsi, la pompe primaire abaisse la pression dans le tube à $\sim 10^{-2}$ mbar. A ces pressions là, on peut encore considérer l'air comme un fluide continu et visqueux. A plus basses pressions, la pompe primaire tourne "dans le vide" : l'air ne comporte plus assez de molécules pour créer un flux continu. 
+    \item Une fois ce pré-vide atteint, la pompe turbo entre en marche. Elle comporte plusieurs étages de pales inclinées qui tournent à plusieurs milliers de tours par minute. En entrant en contact avec une pale, la molécule est éjectée vers l'étage inférieur. De sous-étages en sous-étages, les molécules sont alors expulsées vers la sortie de la pompe turbo.
+    \item En sorti de la pompe turbo, la pression de l'air est élevée par le résidu de molécules éjecté par la pompe turbo. La pompe primaire peut alors rejeter ce gaz à l'atmosphère. On peut ainsi atteindre des pressions jusqu'à $\sim 10^{-8}$ mbar.
+\end{itemize}
+
+Dans le cadre de notre expérience, la pression indiqué au niveau de la jauge de notre tube sous vide se situait autour de $3.10^{-5}$ mbar, ce qui est amplement suffisant pour drastiquement diminuer l'absorption des X sur un distance de l'ordre du mètre. 
+
+\subsubsection*{Vue d'ensemble du montage}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{schema_exp.png}
+    \caption{Schéma représentant les élements du montage.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{Protocole de mesure}
+
+Chaque mesure de rayons X s'est déroulée de la façon suivante : 
+
+\begin{itemize}
+    \item On choisit la tension d'entrée de la bobine Tesla, une valeur entre 11 et 12,5 kV ;
+    \item On lance l'acquisition du détecteur ;
+    \item On déclenche des streamers/leaders à une cadence de 5 Hz sur une durée d'acquisition de 500 s.
+\end{itemize}
+
+A chaque tension, la mesure est faite avec et sans laser afin de pouvoir observer la différence de flux et d'énergie maximum des X dans les deux cas. On obtient ainsi des spectres qui consistent au nombre de X détectés en fonction de leur énergie. En particulier, nous regardons le gain, défini comme l'intégrale du spectre en énergie des photons X lors du guidage divisée par l'intégrale du spectre en énergie des photons X sans guidage.
+
+Une mesure est aussi faite avec un écran de plomb placé devant le détecteur. Celui-ci est supposé absorber les rayons X, et ainsi donner une idée du "background". Cela sert à déterminer si le signal mesuré est bien des X et non du bruit capté par la détecteur, notamment dû à l'intense champ électromagnétique de la Tesla ou encore à la diffusion des X dans la cage de Faraday.%modifier phrase thomas
+
+
+
+
+% -----------------------------------------------
+
+\section{Résultats}
+\label{sec:resultats}
+
+\subsection{Calibration et validation du détecteur}
+
+\subsubsection*{Raies de fluorescence X}
+
+Au cours des mesures avec le tube de vide, des raies spectrales inattendues ont été observées, présentées Figure~\ref{fig:raies_pointes}. Nous avons émis l'hypothèse que ces raies étaient dues à la fluorescence X de la pointe métallique, directement exposée au détecteur. Pour confirmer cette hypothèse, la composition de la pointe a été modifiée et les spectres comparés.
+
+La courbe bleue correspond à une pointe en alliage de tungstène ; 
+les deux pics ont été attribués aux raies K$\alpha$ et K$\beta$ du molybdène, élément courant dans les alliages de tungstène. La courbe jaune correspond à une pointe en laiton (cuivre et zinc) ; les pics observés n'ont pas pu être attribués avec certitude à un élément connu, et il est prévu d'envoyer cette pointe en analyse de composition. La courbe verte, obtenue avec un écran de plomb épais devant le détecteur, montre un bruit de fond significatif en dessous de 15 keV, justifiant de n'interpréter les spectres qu'au-dessus de cette limite.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{test_Spectrum_lines.png}
+    \caption{Spectres de raies X obtenus avec différentes pointes sur la bobine Tesla. Les raies observées sont caractéristiques de la composition des électrodes, confirmant que le détecteur mesure bien des photons X réels.}
+    \label{fig:raies_pointes}
+\end{figure}
+
+Bien qu'inattendue, cette observation constitue un premier élément de validation : le détecteur détecte bien des photons X et non uniquement du bruit électronique. La dépendance des raies à la composition de la pointe est un argument solide en ce sens.
+
+\subsubsection*{Calibration en énergie par tube à rayons X}
+
+Afin de vérifier la calibration en énergie du détecteur, celui-ci a été placé à 30 cm d'un tube à rayons X en rhodium, en collaboration avec Philippe Zeitoun (LOA-FLUX). Les résultats sont présentés Figure~\ref{fig:cal_X_cdte}.
+
+La figure~a) est une simulation Monte Carlo du spectre attendu dans ce tube à 50 kV : on y identifie clairement les raies K$\alpha$ et K$\beta$ du rhodium, ainsi qu'un continuum de bremsstrahlung. La figure~b) montre le spectre mesuré par notre détecteur CdTe à 30 cm de la source, pour des tensions de 30, 35 et 40 kV : les raies du rhodium sont identifiables, et les coupures du spectre de bremsstrahlung apparaissent aux bonnes énergies (30, 35 et 40 keV respectivement). La bonne concordance entre les coupures attendues et mesurées valide la calibration en énergie du détecteur.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{cal_X_cdte.png}
+    \caption{a) Simulation Monte Carlo du spectre de rayons X dans un tube en rhodium à 50 kV. b) Spectre mesuré par le détecteur CdTe à 30 cm de la source pour des tensions de 30, 35 et 40 kV. Les raies du rhodium et les coupures bremsstrahlung aux bonnes énergies confirment la calibration du détecteur.}
+    \label{fig:cal_X_cdte}
+\end{figure}
+
+
+% tube à rayons X, raies K-alpha, 30 cm de la source, on observe des coupures
+
+\subsection{Résultats expérimentaux}
+
+\subsubsection{Mesures obtenues avec un détecteur SDD}
+%avec le sdd
+Des premières mesures de spectres X ont été réalisées peu avant ce stage avec un détecteur à dérive de silicium (SDD), sensible jusqu'à environ 30 keV. Bien que la gamme d'énergie de ce détecteur soit insuffisante pour couvrir l'ensemble du spectre bremsstrahlung attendu à nos tensions de travail, ces mesures ont fourni des résultats préliminaires importants, présentés Figure~\ref{fig:spectres_sdd}.
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{spectres_sdd2.png}
+    \caption{Spectres de rayons X obtenus avec le détecteur SDD. L'ordonnée est mise en échelle logarithmique. a) Comparaison avec et sans tube de vide à 220 kV. b) Comparaison avec et sans laser à 220 kV. c) Comparaison du spectre mesuré sans laser avec un modèle basé sur la loi de Kramers pour le bremsstrahlung.}
+    \label{fig:spectres_sdd}
+\end{figure}
+
+Sur la Figure \ref{fig:spectres_sdd}, la figure a) compare les spectres de détection de photons X selon que le tube de vide est installé ou non avec une tension de sortie de 220 kV. Elle permet de confirmer l'utilité du tube de vide, puisque sans lui les X de faible énergie sont quasiment entièrement absorbé par l'air. 
+
+La figure b) présente les spectres avec présence du filament laser pour guider la décharge, et sans laser. Cette figure permet de confirmer le gain d'énergie et de fluence des rayons X. Ici, le gain calculé est de 2. %? 
+
+La figure c) montre le spectre de rayons X réalisé sans présence du filament, et le compare a un modèle. Ce modèle utilise la loi de Kramer pour modéliser le spectre Bremsstrahlung du streamer. En considérant d'une part les interactions au sein du streamer ; et d'autre part l'atténation de l'air et de la fine couche d'aluminium traversée au courant de la propagation, l'intensité simulée a la forme suivante :
+\begin{equation}
+    I = KZ(E_{max}-E)/Ee^{-(\mu/\rho)x},
+\end{equation}
+où $K$ est une constante liée au numéro atomique, $Z$ est le numéro atomique de l'élément qui interagit avec l'électron, $E_{max}$ est l'énergie maximum des rayons X, $\mu$ est un coefficient d'absorption et $\rho$ une densité volumique. Dans cette simulation, 1 m d'air et 0.1 mm d'aluminium sont traversés. Comme on peut le voir, les données du spectre acquise au cours de l'expérience sont en bonne concordance avec la simulation. 
+
+La Figure \ref{fig:spectres_sdd}b) a été reproduite pour 3 tensions différentes. Cela a abouti a la courbe de gain présentée Figure \ref{fig:gain_cdte}, qui montre que le gain augmente très fortement avec la tension de sortie de la bobine Tesla. 
+
+Cependant, comme on peut le voir Figure \ref{fig:eff_detecteurs}, l'efficacité du détecteur SDD diminue fortement pour les X à partir de $\sim$15 keV. Bien que l'on s'attende principalement à détecter des X de quelques dizaines de keV, nous pouvons d'après la formule du Bremmstrahlung trouver des X jusqu'à une centaine de keV. Pour détecter correctement une plus grande partie du spectre, et bien observer la coupure du bremmstrahlung associée, il a donc fallu utiliser un autre détecteur.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{eff_detecteurs.png}
+    \caption{Courbe d'efficacité des détecteurs CdTe et SDD. Le détecteur CdTe a une efficacité qui chute à $\sim100$ keV, alors que l'efficacité du détecteur SDD chute à $\sim 15$ keV. }
+    \label{fig:eff_detecteurs}
+\end{figure}
+
+
+% spectres, gain, dépendance en tension... présenter sans sur-interpréter
+% on aurait pu corriger les spectres avec la chute de l'efficacité mais on nous a proposé l'autre détecteur CdTe, plus efficace de toute façon à priori
+
+\subsection{Discussion sur les résultats}
+
+La Figure~\ref{fig:bruit_cdte} présente le spectre de bruit de fond 
+mesuré par le détecteur lorsque la Tesla fonctionne à 11 kV et 5 Hz, 
+obtenu en plaçant un épais écran de plomb devant le détecteur. Ce bruit 
+est relativement homogène sur l'ensemble de la gamme d'énergie. 
+Cependant, en le comparant aux spectres de la Figure~\ref{fig:res_energie_cdte}, 
+on constate que sa contribution relative devient beaucoup plus 
+significative à haute énergie, là où le signal X est intrinsèquement 
+plus faible.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Background_sansrien.png}
+    \caption{Spectre de bruit de fond obtenu avec un épais écran de plomb 
+    devant le détecteur, à 11 kV et 5 Hz.}
+    \label{fig:bruit_cdte}
+\end{figure}
+
+Le bruit électromagnétique de la bobine Tesla constitue une source 
+majeure de perturbation dans notre expérience. Comme mentionné 
+précédemment, des appareils électroniques à proximité de la bobine 
+ont déjà été détruits par son champ électromagnétique, et les appareils 
+sensibles sont connectés à des onduleurs pour les protéger des 
+surtensions. Par ailleurs, de nombreux câbles électriques parcourent 
+la salle sans blindage particulier, et sont donc susceptibles de capter 
+ce champ. Le détecteur CdTe est lui-même particulièrement sensible à 
+ce bruit en raison de ses électrodes internes, soumises à la différence 
+de potentiel parasite induite par la bobine. Pour pallier ces problèmes 
+lors de futures campagnes de mesures, plusieurs mesures nous semblent 
+nécessaires : l'utilisation d'une cage de Faraday plus robuste pour 
+protéger le détecteur et l'ordinateur d'acquisition ; le blindage des 
+câbles électriques pour limiter la captation du champ électromagnétique ; 
+et éventuellement le recours à une technologie de détection différente, 
+comme un détecteur à scintillation LaBr$_3$(Ce), qui fonctionne sans 
+électrodes et est donc moins sensible au bruit électromagnétique. Ces 
+détecteurs présentent cependant une résolution en énergie inférieure 
+à celle du CdTe, ce qui réduirait l'information disponible sur le 
+spectre en énergie des X.
+
+La Figure~\ref{fig:spectres_dist}a) présente les spectres obtenus à 
+11 kV pour différentes distances entre le détecteur et la pointe. Les 
+spectres montrent une forme caractéristique de bremsstrahlung, avec 
+un nombre de coups et une énergie maximale qui diminuent lorsque la 
+distance augmente. Cette évolution est cohérente avec les résultats 
+de la littérature, présentés Figure~\ref{fig:spectres_dist}b), et 
+valide dans une certaine mesure la fiabilité de nos mesures.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{spectres_dist2.png}
+    \caption{a) Nombre de photons X détectés par tir et par seconde 
+    à différentes distances de la pointe, à 11 kV. b) Résultats tirés 
+    de \cite{da2017laboratory} pour comparaison.}
+    \label{fig:spectres_dist}
+\end{figure}
+
+Lors des mesures avec le tube de vide, des décharges lumineuses ont 
+été observées à l'intérieur du tube, y compris à des pressions aussi 
+basses que $10^{-5}$ mbar. Afin d'estimer la contribution de ces 
+décharges parasites au signal détecté, un écran de plomb a été placé 
+à l'extrémité du tube côté pointe, de façon à bloquer les X produits 
+à l'intérieur du tube tout en laissant passer ceux émis par la décharge 
+principale. Le résultat est présenté Figure~\ref{fig:spectre_plomb_tube}. 
+Le signal est réduit en présence du plomb, ce qui confirme qu'une 
+partie des X détectés provient effectivement de l'intérieur du tube. 
+Cependant, les deux spectres présentent une forme très similaire, 
+ce qui suggère que des X issus de la décharge principale atteignent 
+également le détecteur en contournant le tube.
+
+Par ailleurs, lors de la calibration avec le tube à rayons X, nous 
+avons observé que le détecteur enregistrait encore des coups même 
+en plaçant un épais écran de plomb devant sa fenêtre d'entrée, ce 
+qui pourrait s'expliquer par de la diffusion des X dans la cage de 
+Faraday. Dans l'expérience, les X diffusés peuvent en effet atteindre 
+le détecteur dans toutes les directions, sans nécessairement passer 
+par la fenêtre en béryllium. Cela ne remet pas en cause la détection 
+de X en elle-même, mais fausse l'aspect surfacique de la mesure, qui 
+devrait en théorie n'être sensible qu'aux photons entrant par la 
+fenêtre active du détecteur. Pour remédier à ces deux problèmes, il 
+est prévu d'une part de mieux protéger le détecteur afin de limiter 
+les détections dues à la diffusion des X, et d'autre part de 
+réintroduire le tube, après l'avoir nettoyé (les décharges 
+parasites sont probablement dues à des impuretés) et en le 
+remplissant d'hélium. Ce gaz présente en effet un potentiel 
+d'ionisation élevé, ce qui le rend difficile à ioniser, et absorbe 
+très peu les X, ce qui en fait un substitut idéal au vide.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Spectrum_plasmadevanttube_fr(1).png}
+    \caption{Comparaison des spectres avec et sans écran de plomb 
+    à l'extrémité du tube côté pointe, à 11 kV et 5 Hz sur 500 s.}
+    \label{fig:spectre_plomb_tube}
+\end{figure}
+
+Un autre facteur limitant est le faible nombre de photons X détectés 
+par acquisition, de l'ordre de quelques dizaines. Celui-ci est 
+principalement contraint par la cadence de fonctionnement de la bobine 
+Tesla. En effet, à haute tension et haute cadence, le thyristor de la 
+Tesla a tendance à chauffer et à se mettre en erreur : un thyristor 
+a déjà été détruit par le passé. Pour préserver le thyristor, 
+il est refroidi par un circuit d'eau, et les acquisitions sont limitées 
+à des cadences inférieures à 5 Hz avec des pauses toutes les deux 
+minutes. L'installation du plan de masse a sensiblement réduit le 
+nombre de mises en erreur, mais ces contraintes rendent difficile 
+l'accumulation d'un nombre de tirs suffisant pour obtenir des 
+statistiques fiables. À ce problème s'ajoute le phénomène de 
+\textit{pile-up} : lorsque deux photons X arrivent sur le détecteur 
+dans un intervalle de temps inférieur à son temps de montée, ils 
+ne peuvent pas être distingués et sont comptabilisés comme un seul 
+événement à l'énergie apparente de la somme des deux.
+
+Enfin, la géométrie de détection constitue une dernière source de 
+difficulté pour l'obtention de mesures quantitatives fiables. D'une 
+part, si les X sont émis préférentiellement dans l'axe de propagation 
+du streamer par bremsstrahlung, il n'est pas possible dans notre 
+configuration de placer le détecteur dans cet axe. Il est prévu 
+d'étudier à l'avenir la dépendance du signal en fonction de l'angle 
+du détecteur par rapport à l'axe de la décharge. D'autre part, la 
+géométrie de la décharge elle-même diffère significativement selon 
+qu'elle est guidée ou non. Sans laser, les streamers forment une 
+arborescence dont la surface d'émission est difficile à caractériser. 
+Avec laser, la décharge est canalisée en une structure linéaire dont 
+le détecteur ne voit qu'une fraction. Les surfaces d'émission effectives 
+étant différentes dans les deux cas, la comparaison directe des flux 
+X peut être biaisée indépendamment de tout effet physique réel. Pour 
+remédier à ce problème, il est prévu d'étudier à l'avenir la géométrie 
+des décharges avec des caméras ultra-rapides, afin de corréler les 
+mesures X avec la surface d'émission observée dans chaque configuration.
+
+À la fin de ce stage, il est également prévu de mettre en place 
+des mesures par E-FISH (Electric Field Induced Second Harmonic 
+Generation) pour mesurer directement le champ électrique dans le 
+streamer. Cette technique consiste à envoyer un faisceau laser 
+sonde dans la décharge et à détecter la génération d'une seconde 
+harmonique, dont la puissance est proportionnelle au carré du champ 
+électrique local. Cela permettrait de confirmer si le gain observé 
+lors du guidage est bien associé à un champ électrique plus intense 
+dans la décharge guidée.
+
+
+% -----------------------------------------------
+\newpage
+\section{Conclusion}
+\label{sec:conclusion}
+
+L'objectif de ce stage était de mettre en place un dispositif de 
+détection des rayons X produits lors de décharges électriques guidées 
+et non guidées par laser en conditions de laboratoire, et d'observer 
+un éventuel effet du guidage sur l'émission X. Si les conditions 
+expérimentales se sont révélées bien plus contraignantes que prévu, 
+plusieurs résultats significatifs ont néanmoins pu être obtenus.
+
+En premier lieu, la détection de rayons X produits par des streamers 
+et des leaders en laboratoire à des tensions inférieures à 300 kV a 
+été démontrée, à notre connaissance pour la première fois dans ces 
+conditions. La forme des spectres obtenus est cohérente avec un 
+spectre de bremsstrahlung atténué par l'air, en accord avec le modèle 
+de Kramers, et leur dépendance en distance est conforme aux résultats 
+de la littérature. Ces éléments valident la fiabilité physique des 
+mesures.
+
+Un gain positif c'est-à-dire une émission X plus 
+intense en présence du filament laser, a été observé de manière 
+cohérente avec les deux détecteurs utilisés. Ce résultat est cohérent 
+avec l'hypothèse selon laquelle le guidage concentre la décharge dans 
+un canal plus étroit, intensifiant le champ électrique local et donc 
+l'accélération des électrons dans le streamer. Il constitue également 
+une réplication en laboratoire de l'observation faite lors de la 
+campagne du mont Säntis, où un excès de rayons X avait été détecté 
+en présence du laser \cite{houard2023laser}, bien que le gain observé soit moins important, ce qui peut s'expliquer par la différence de tension entre les deux expériences.
+
+Ces résultats restent cependant difficiles à quantifier de façon 
+définitive. Le bruit électromagnétique de la bobine Tesla, le faible 
+nombre de photons détectés par acquisition, et les questions de 
+géométrie de détection introduisent des incertitudes qui limitent 
+la significativité statistique des conclusions. En particulier, la 
+dépendance opposée du gain en tension observée entre les deux 
+détecteurs reste inexpliquée et mérite d'être étudiée avec de nouvelles mesures.
+
+Les perspectives pour la suite de cette expérience sont clairement 
+identifiées : amélioration du blindage électromagnétique, 
+réintroduction du tube sous vide rempli d'hélium, nouveau détecteur à scintillation et mise en place 
+de mesures E-FISH pour corréler directement le champ électrique 
+dans le streamer avec l'émission X.
+
+% Bilan des objectifs vs résultats.Lien avec la formation M1. Retour personnel sur le stage.
+
+\section{Bilan personnel}
+
+J'ai vécu ce stage de 3 mois comme une occasion et une chance exceptionnelle qui m'a permis d'apprendre énormément sur le plan scientifique, technique, et humain.
+
+Sur le plan scientifique, j'ai acquis des compétences qui me semblent absolument essentielles pour un futur dans la recherche. J'ai appris la recherche bibliographique, mais aussi la lecture d'articles scientifiques, qui m'a semblé être un exercice particulièrement difficile au départ. La compréhension de nouveaux concepts en physique des plasmas a été un exercice particulièrement enrichissant et a créer chez moi un intérêt particulier pour ce domaine, que je n'ai malheureusement pas étudié cette année. Bien que j'ai au départ pensé que mon stage serait avant tout un stage d'optique, j'ai été étonné de voir l'aspect extrêmement multi-physique du guidage de décharges par laser, qui mélange optique non-linéaire, physique des plasmas, thermodynamique, et électromagnétisme. Cette diversité des domaines de la physique autour d'un sujet m'a semblé unique, m'a beaucoup plu et est un aspect que je souhaite retrouver dans mes futurs domaines de recherche. En plus d'apprendre sur tout ces domaines, j'ai également dû me les approprier pour les rééxpliquer, notamment dans ce rapport. J'ai vraiment apprécié écrire la partie théorique de ce rapport, puisque cela m'a confronté à toutes mes incompréhensions et m'a forcé à faire des recherches pour les combler. Je me suis aussi intéressé à des sujets tangents pas directement lié à mon stage, mais important pour les applications, comme le déroulement de la foudre dans l'atmopshère. La partie sur l'état de l'art de la mesure de rayons X dans les décharges m'a permis de confronter de nombreux articles scientifiques et à les mettre en perspective par rapport à notre propre expérience. 
+
+J'ai également appris énormément de choses sur le plan technique et expérimental qui m'aurait été impossible à apprendre sans stage en laboratoire. Le dispositif expérimental utilisé autour de mon stage était extrêmement contraignant et complexe, et il a fallu tout au long du stage s'adapter aux problèmes rencontrés, y trouver des solutions, ou apprendre à faire avec. Afin de comprendre au mieux le dispositif et apporter de nouvelles idées, j'ai dû m'intéresser au fonctionnement de nombreux appareils et instruments : bobine Tesla, détecteur CdTe, pompe turbo ; mais aussi aux contraintes de bruit électromagnétique. J'ai donc dû m'appriorier ce dispositif expérimental, et gagner en autonomie afin de me rendre utile et de pouvoir y apporter des améliorations. Cette manip était avant tout un prémice et un espèce de "proof-of-concept" pour démontrer la viabilité de l'expérience avant de la développer de manière poussée et dans le but d'obtenir des résultats quantitatifs précis ; et il a été particulièrement intéressant de voir une manip à ce stade de son développement puisque toute manip doit bien commencer quelque part et celle-ci est particulièrement complexe car c'est vraiment quelque chose de nouveau avec un environnement très compliqué à cause de la bobine Tesla. Ca m'a appris la résilience puisque certains résultats étaient parfois vraiment décourageants et de mon point de vue certains problèmes étaient vraiment incompréhensibles. J'ai donc aussi appris à prendre du recul sur la situation pour aussi voir ce qui était positif et ce que l'on avait appris, puisque même les échecs nous renseignent beaucoup sur le dispositif. L'esprit critique était donc omniprésent, et j'ai du apprendre à me contenter de résultats parfois très bruts et à les interpéter avec beaucoup de prudence. 
+
+Sur le plan humain, le groupe F-ILM du LOA m'a semblé exceptionnel. 
+
+
+
+
+
+% -----------------------------------------------
+
+\section*{Remerciements}
+\addcontentsline{toc}{section}{Remerciements}
+
+% -----------------------------------------------
+\newpage
+
+\printbibliography
+\addcontentsline{toc}{section}{Références}
+
+% -----------------------------------------------
+\appendix
+\section{[XXX titre annexe 1]}
+% Schémas techniques, codes Python, calculs détaillés
+
+\section{[XXX titre annexe 2]}
+
+% -----------------------------------------------
+% 4e DE COUVERTURE
+\newpage
+\vspace*{\fill}
+\section*{Résumé}
+Depuis plusieurs décennies, l'utilisation de lasers intenses avec des temps d'impulsion très court a démontrée être capable de générer des plasmas dans l'air sur des distances allant du mm à quelques dizaines de mètres. Ce phénomène, que l'on appelle filamentation, a trouvé de nombreuses applications comme la génération de rayonnements (lasing dans l'azote, THz), la diminution de la trainée dans des véhicules supersoniques ou encore le guidage de décharges électriques. 
+Cette dernière application a vécu une percée en 2021 lorsque l'équipe F-ILM du LOA a réussi à guider la foudre en haut du mont Säntis. Cette démonstration de l'utilisation de lasers ultra-intenses pour le guidage de la foudre ouvre la voix à de nombreuses nouvelles études, dont l'étude de la possibilité de déclenchement de la foudre, qui est l'un des principaux sujets d'étude de l'équipe F-ILM. Pour mener cette étude, il est fondamental de mieux comprendre la phase de création et de propagation de la foudre, que l'on appelle "streamer". 
+Une des questions principales est la suivante : est-ce que le guidage de décharges streamer affecte leur différents paramètres (densité, champ électrique) ? Pour y répondre, une piste prometteuse concerne le champ électrique car lors du guidage de la foudre, l'équipe F-ILM a pu observer un gain de rayonnement X par rapport à la foudre non guidée. 
+Le but de ce travail a donc été de reproduire ces mesures en laboratoire avec un laser-intense ultra court ainsi qu'une bobine Tesla construite dans le laboratoire et pouvant monter jusqu'à 300 kV. Les mesures obtenues ont montrées que le guidage de décharges streamer a bien un effet sur le rayonnement X émis, ce qui pourrait indiquer une différence de champ électrique au sein du streamer. 
+
+
+\noindent\textbf{Mots-clés :} filamentation laser, guidage de décharges, 
+rayonnement X, bremsstrahlung, détecteur CdTe, bobine Tesla
+
+\noindent\rule{\linewidth}{0.1pt}
+\section*{Abstract}
+For several decades, the use of intense lasers with very short pulse durations has been shown to be capable of generating plasmas in air over distances ranging from millimeters to several tens of meters. This phenomenon, known as filamentation, has found numerous applications, such as radiation generation (lasing in nitrogen, THz), reducing drag in supersonic vehicles, and guiding electrical discharges. 
+This last application saw a breakthrough in 2021 when the LOA’s F-ILM team successfully guided lightning to the summit of Mount Säntis. This demonstration of the use of ultra-intense lasers for lightning guidance paves the way for numerous new studies, including research into the possibility of triggering lightning, which is one of the F-ILM team’s main areas of study. To conduct this study, it is essential to better understand the phase of lightning formation and propagation, known as the “streamer.” 
+One of the main questions is: Does guiding streamer discharges affect their various parameters (density, electric field)? To answer this, a promising avenue of investigation involves the electric field, since during guided lightning, the F-ILM team observed an increase in X-ray radiation compared to unguided lightning. 
+The goal of this study was therefore to replicate the measurements in the laboratory using an intense ultrashort laser and a Tesla coil built in the laboratory capable of reaching up to 300 kV. The measurements obtained showed that the guidance of streamer discharges does indeed have an effect on the emitted X-rays, which could indicate a difference in the electric field within the streamer. 
+
+
+
+\noindent\textbf{Keywords:} laser filamentation, discharge guiding, 
+X-ray emission, bremsstrahlung, CdTe detector, Tesla coil
+
+\end{document}

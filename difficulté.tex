@@ -1,0 +1,40 @@
+\subsection{Difficultés expérimentales et évolution du montage}
+\label{sec:difficultes}
+
+La mise en place d'un dispositif de détection X fiable dans l'environnement électromagnétique d'une bobine Tesla s'est révélée nettement plus difficile que prévu. Cette section présente les principaux obstacles rencontrés et les solutions apportées.
+
+\subsubsection*{Bruit électromagnétique de la bobine Tesla}
+
+La bobine Tesla constitue une source de rayonnement électromagnétique intense à 100 kHz dans tout l'environnement proche. Ce rayonnement induit des tensions parasites dans les câbles et circuits électroniques environnants, pouvant provoquer des dysfonctionnements. On a par exemple observé l'extinction spontanée de l'écran de l'ordinateur d'acquisition lors de tirs en régime arc. L'ensemble des appareils sensibles a donc été alimenté via des onduleurs afin de les protéger des surtensions induites.
+
+Pour protéger le détecteur et l'ordinateur d'acquisition, ceux-ci ont été placés dans une enceinte métallique fermée censée agir comme une cage de Faraday. La bobine Tesla opère à 100 kHz, soit une longueur d'onde de 3 km. À cette fréquence, l'épaisseur de peau dans un métal conducteur est de l'ordre du millimètre, et la cage de Faraday est donc théoriquement suffisante. Cette protection s'est cependant révélée insuffisante : du bruit résiduel est détecté même en l'absence de pointe (donc sans streamer) et même avec un écran de plomb devant le détecteur, ce qui indique que le bruit ne provient  probablement pas d'un rayonnement direct. Un plan de masse (un réseau de lattes de cuivre au sol reliant tous les appareils électroniques à un même potentiel) a été installé dans l'espoir de stabiliser l'environnement électrique. Les améliorations observées sont restées limitées. Il est très probable qu'une grande partie du bruit soit due à une induction électrique dans les câbles, qui ne sont pour la plupart pas blindés. % signal bruit sur détecteur
+
+Par ailleurs, la bobine Tesla applique une différence de potentiel pouvant atteindre plusieurs centaines de kV à quelques mètres du détecteur. Or le détecteur CdTe fonctionne lui-même en appliquant une tension de polarisation de 500 V à ses électrodes : cette tension est susceptible d'être perturbée par les impulsions EM de la Tesla, dégradant directement la qualité de la détection.
+
+\subsubsection*{Introduction et retrait du tube de vide}
+
+Les photons X de basse énergie (quelques keV) sont fortement absorbés par l'air sur des distances de l'ordre du mètre (voir Figure \ref{fig:abs_X_100cm}). Comme il n'est pas possible de placer le 
+détecteur très près de la pointe en raison des risques de décharges et du bruit EM, un tube de vide d'environ 2 m de long et 5 cm de diamètre a été installé entre la pointe et le détecteur, avec une pression de travail de $3\times 10^{-5}$ mbar. Cette configuration a produit les premiers signaux encourageants, présentant les caractéristiques spectrales attendues d'un bremsstrahlung.
+
+Cependant, des décharges lumineuses ont été observées à l'intérieur du tube lors des tirs haute tension, y compris à des pressions aussi basses que $10^{-5}$ mbar,ce qui est surprenant à cette pression où le libre parcours moyen des électrons est très grand. L'hypothèse la plus vraisemblable est l'existence d'un gradient de pression le long du tube, la pression indiquée par la jauge ne reflétant pas fidèlement la pression locale près de la pointe. Ces décharges parasites invalident potentiellement les mesures, le détecteur captant alors des X produits dans le tube plutôt que par la décharge principale.
+
+Une tentative de suppression de ces décharges a consisté à faire arrondir l'extrémité du tube côté pointe par le souffleur de verre de l'École Polytechnique, afin d'éliminer les pièces métalliques susceptibles de créer une différence de potentiel. Cette modification n'a pas résolu le problème, puisque des décharges encore plus intenses ont été observées après quelques minutes de fonctionnement. Cela peut-être dû au dégazage, à cause de particule restante suite à la ressoudure du verre. 
+
+Une soustraction de fond avait été envisagée pour corriger la contribution des décharges dans le tube, en plaçant un écran de plomb à l'extrémité du tube côté pointe. Cette approche s'est révélée impossible à mettre en œuvre : les spectres obtenus avec cette configuration présentaient des décalages en énergie inexpliqués et non physiques, probablement liés à une instabilité de la calibration du détecteur. Le tube de vide a finalement été retiré, mais pourra être réintroduit au futur, comme il sera discuté en \ref{sec:discussion}.
+
+
+\subsubsection*{Statistiques de comptage et rapport signal/bruit}
+
+Le nombre de photons X émis par décharge et interceptés par la surface active du détecteur est faible. Éloigner le détecteur de la pointe pour réduire le bruit EM améliore certes le rapport signal/bruit électronique, mais réduit également le flux de photons détectés en $1/r^2$. Dans l'état actuel du montage, le nombre de coups détectés par acquisition reste de l'ordre de quelques dizaines, ce qui limite fortement la significativité statistique des résultats. 
+
+Il est également discuté dans \cite{hettiarachchi2017energy} du pile-up effect lors de la détection de X dans les décharges. Dans cette étude, chaque décharge ne produit qu'une seule impulsion de rayons X : l'énergie détectée par le détecteur n'est en fait que l'accumulation d'énergie de plusieurs photons absorbé au cours du temps de montée. Nous faisons très probablement face à ce même problème dans notre configuration expérimentale, ce qui a tendance a diminuer la quantité de photons détectée. 
+
+
+\subsubsection*{Géométrie de détection}
+
+Deux effets géométriques supplémentaires compliquent l'interprétation des mesures comparatives avec et sans laser.
+
+D'une part, une décharge non guidée se propage sous forme d'une arborescence de streamers s'étendant dans toutes les directions, tandis qu'une décharge guidée est canalisée le long du filament laser. Le détecteur, placé à angle fixe, intercepte donc des géométries de décharge très différentes selon les deux configurations, ce qui peut biaiser la comparaison du flux X détecté indépendamment de tout effet physique réel.
+
+D'autre part, l'émission par bremsstrahlung est anisotrope : les photons X sont, à priori, préférentiellement émis dans la direction de propagation des électrons, c'est-à-dire dans l'axe de la décharge. La configuration actuelle du montage, contrainte par la géométrie de la salle, place le détecteur approximativement à 45° de l'axe de la décharge, ce qui est une direction sous-optimale pour la détection. Un positionnement plus proche de l'axe du filament laser permettrait d'augmenter significativement le flux détecté, mais se heurte aux contraintes d'espace de la salle.
+
