@@ -2383,31 +2383,33 @@
     <bcf:citekey order="8" intorder="1">walch2022study</bcf:citekey>
     <bcf:citekey order="9" intorder="1">uman2008art</bcf:citekey>
     <bcf:citekey order="10" intorder="1">walch2022study</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">durand2013kilometer</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">walch2022study</bcf:citekey>
     <bcf:citekey order="12" intorder="1">walch2022study</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">walch2022study</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">rax2005physique</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">durand2013kilometer</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">walch2022study</bcf:citekey>
     <bcf:citekey order="15" intorder="1">rax2005physique</bcf:citekey>
-    <bcf:citekey order="16" intorder="1">nijdam2020physics</bcf:citekey>
+    <bcf:citekey order="16" intorder="1">rax2005physique</bcf:citekey>
     <bcf:citekey order="17" intorder="1">nijdam2020physics</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">da2013dynamics</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">nijdam2020physics</bcf:citekey>
     <bcf:citekey order="19" intorder="1">da2013dynamics</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">lowke2004physics</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">da2013dynamics</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">moore2001energetic</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">dwyer2005x</bcf:citekey>
-    <bcf:citekey order="23" intorder="2">dwyer2004measurements</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">kochkin2016analyzing</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">hettiarachchi2017energy</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">da2017laboratory</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">kochkin2016analyzing</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">oregel2024direct</bcf:citekey>
-    <bcf:citekey order="29" intorder="1">houard2023laser</bcf:citekey>
-    <bcf:citekey order="30" intorder="1">arantchouk2014large</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">da2013dynamics</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">lowke2004physics</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">da2013dynamics</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">moore2001energetic</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">dwyer2005x</bcf:citekey>
+    <bcf:citekey order="24" intorder="2">dwyer2004measurements</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">kochkin2016analyzing</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">hettiarachchi2017energy</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">da2017laboratory</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">kochkin2016analyzing</bcf:citekey>
+    <bcf:citekey order="29" intorder="1">oregel2024direct</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">houard2023laser</bcf:citekey>
     <bcf:citekey order="31" intorder="1">arantchouk2014large</bcf:citekey>
-    <bcf:citekey order="32" intorder="1">da2017laboratory</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">arantchouk2014large</bcf:citekey>
     <bcf:citekey order="33" intorder="1">da2017laboratory</bcf:citekey>
-    <bcf:citekey order="34" intorder="1">houard2023laser</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">da2017laboratory</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">kochkin2016analyzing</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">houard2023laser</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
